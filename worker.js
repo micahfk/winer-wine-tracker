@@ -1304,7 +1304,6 @@ function render(){var id=identity(),p=predict(id,CACHE),col=scoreColor(p.score),
     S.matches.forEach(function(m,i){h+='<button class="'+(i===S.pick?'on':'')+'" onclick="setP('+i+')"><span>'+esc(m.winery)+' — '+esc(m.wine_name)+'</span><span class="s">'+m.score+'</span></button>'});
     h+='<button class="'+(S.pick<0?'on':'')+'" onclick="setP(-1)"><span>None of these (new wine)</span><span></span></button></div>'}
   h+='<div class="card fc" id="full">'+fullCard(id,p)+'</div>';
-  h+='<div class="dbg"><b>Testing info</b> (for testing only, won'+"'"+'t be in the final app)<br>'+(S.fromMenu?'from wine list':S.model+' \u00b7 '+S.ms+' ms')+(S.note?' · '+esc(S.note):'')+' · read: '+esc([S.raw0?S.raw0.winery:S.read.winery,S.raw0?S.raw0.wine_name:S.read.wine_name,S.raw0?S.raw0.vintage:S.read.vintage].filter(Boolean).join(' · '))+(S.raw0?' (you corrected it)':'')+'</div>';
   document.getElementById('out').innerHTML=h;pass2(id,p)}
 // ---- Other predicted scores (Vivino fit and typical misses from leave-one-out on 768 of your rated wines, 2026-11-28) ----
 var VIVA=1.16,VIVB=0.541;
