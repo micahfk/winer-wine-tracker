@@ -1,6 +1,20 @@
 # Winer
 
-A private, phone-friendly wine app. Snap a label, a bottle or a wine list and get a card with a predicted score for *your* taste, community and critic ratings, food pairing, a drinking window, and what to try next. Keep a log of what you rated, a cellar, and a wishlist, see your taste broken down by country, region and style, and earn achievements.
+**A free, self-hosted wine app for your phone.** Snap a wine label, a bottle or a restaurant wine list and Winer gives you a score predicted for *your* taste, plus critic scores, community ratings, food pairings and a drinking window. It keeps your tasting log, your wine cellar and a wishlist, shows which countries, regions and grapes you like best, and awards achievements as you go.
+
+It costs nothing to run: it lives on Cloudflare's free tier and uses free APIs (Cloudflare's own AI to read labels, Vivino community ratings, and Wine-Searcher critic scores through Apify's free plan). The one paid extra is optional: "Go deeper" research uses your own Anthropic key. Your data stays in your own account. Setup is guided: open the folder in an AI coding assistant and say "set this app up for me".
+
+| Bottle card | Ratings and drink window | Your wine list | Your taste |
+|---|---|---|---|
+| ![Bottle card with a predicted score](docs/card.png) | ![Critic and community ratings, drink window](docs/card-ratings.png) | ![Tasting log](docs/list.png) | ![Taste breakdown by country](docs/taste.png) |
+
+| Wine cellar | Achievements |
+|---|---|
+| ![Wine cellar with drinking windows](docs/cellar.png) | ![Achievements](docs/achievements.png) |
+
+*Screenshots use made-up sample data.*
+
+## How it's built
 
 It is a single Cloudflare Worker: one `worker.js` file, a D1 database for your log, an R2 bucket for photos and backups, and Workers AI (Cloudflare's own AI, with a free daily allowance) for reading labels and writing the cards. It is locked to one person with Cloudflare Access.
 
@@ -14,6 +28,7 @@ It is a single Cloudflare Worker: one `worker.js` file, a D1 database for your l
 | `SETUP.md` | Step-by-step setup, for you or an AI assistant |
 | `setup.mjs` | Setup helper: creates everything, checks keys, shows status |
 | `AGENTS.md`, `CLAUDE.md` | Point AI assistants to SETUP.md |
+| `docs/` | Screenshots |
 | `.gitignore` | Keeps your filled-in `wrangler.toml` and profile out of git |
 | `profile.example.json` | Example taste profile |
 
