@@ -1,0 +1,32 @@
+# Copy to wrangler.toml and fill in the ids.
+name = "winer"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "winer-db"
+database_id = "PUT-YOUR-D1-DATABASE-ID-HERE"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "winer-images"
+
+# Nightly job: list snapshot (if CHAT_COPY=1), weekly database backup to the bucket on Sundays
+[triggers]
+crons = ["29 2 * * *"]
+
+[vars]
+ACCESS_TEAM = "yourteam.cloudflareaccess.com"
+ACCESS_AUD = "PUT-YOUR-ACCESS-AUD-TAG-HERE"
+ALLOWED_EMAIL = "you@example.com"
+PROFILE = '{"name": "Sam", "average": 3.6, "loved": 3.8, "taste": "Likes structured reds with savory notes; finds very oaky Chardonnay tiring.", "avoid": "Sweet and off-dry whites", "avoid_words": "jammy|cloying", "region_avg": {"Napa Valley": 3.4, "Burgundy": 4.0}, "display_only": ""}'
+CHAT_COPY = "0"
+VIVINO = "1"
+
+# Secrets (set with `npx wrangler secret put NAME`, never put them in this file):
+#   ANTHROPIC_API_KEY  - optional, turns on "Go deeper" research
+#   APIFY_TOKEN        - optional, for critic and community scores

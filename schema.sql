@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS wines(id INTEGER PRIMARY KEY AUTOINCREMENT, wkey TEXT NOT NULL, winery TEXT, wine_name TEXT, vintage INTEGER, country TEXT, region TEXT, regional_wine_style TEXT, wine_type TEXT, your_rating REAL, community_rating REAL, drinking_window TEXT, wine_url TEXT, wine_image TEXT, your_notes TEXT, scan_date TEXT, scan_location TEXT, rated_at TEXT, source TEXT DEFAULT 'app', created_at TEXT DEFAULT (datetime('now')), updated_at TEXT DEFAULT (datetime('now')));
+CREATE INDEX IF NOT EXISTS idx_wines_wkey ON wines(wkey);
+CREATE TABLE IF NOT EXISTS cellar(id INTEGER PRIMARY KEY AUTOINCREMENT, wkey TEXT NOT NULL, winery TEXT, wine_name TEXT, vintage INTEGER, country TEXT, region TEXT, regional_wine_style TEXT, wine_type TEXT, community_rating REAL, community_ratings_count INTEGER, wine_url TEXT, location TEXT NOT NULL DEFAULT '', bottles INTEGER NOT NULL DEFAULT 1, received_from TEXT, updated_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS cellar_log(id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT, action TEXT, bottles INTEGER, from_loc TEXT, to_loc TEXT, received_from TEXT, wkey TEXT, winery TEXT, wine_name TEXT, vintage INTEGER);
+CREATE TABLE IF NOT EXISTS wishlist(wkey TEXT PRIMARY KEY, winery TEXT, wine_name TEXT, vintage INTEGER, region TEXT, score REAL, prev INTEGER, price REAL, added_at TEXT);
+CREATE TABLE IF NOT EXISTS critics(wkey TEXT PRIMARY KEY, data TEXT, checked_at TEXT);
+CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY, wkey TEXT, created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS deep(wkey TEXT PRIMARY KEY, data TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS vtaste (wid INTEGER PRIMARY KEY, data TEXT, at INTEGER);
+CREATE TABLE IF NOT EXISTS vmap (vid INTEGER PRIMARY KEY, wid INTEGER);
+CREATE TABLE IF NOT EXISTS scans (wkey TEXT PRIMARY KEY, winery TEXT, wine_name TEXT, vintage INTEGER, item TEXT, price_glass REAL, price_bottle REAL, first_seen TEXT, last_seen TEXT, times INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now')));

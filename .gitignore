@@ -1,0 +1,8 @@
+# Your real settings (database id, Access tag, email) stay out of git
+wrangler.toml
+.dev.vars
+.wrangler/
+node_modules/
+# Your taste profile and setup progress
+profile.json
+.setup.json

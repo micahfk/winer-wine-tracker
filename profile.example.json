@@ -1,0 +1,13 @@
+{
+  "name": "Sam",
+  "average": 3.6,
+  "loved": 3.8,
+  "taste": "Likes structured reds with savory notes; finds very oaky Chardonnay tiring.",
+  "avoid": "Sweet and off-dry whites",
+  "avoid_words": "jammy|cloying",
+  "region_avg": {
+    "Napa Valley": 3.4,
+    "Burgundy": 4.0
+  },
+  "display_only": ""
+}

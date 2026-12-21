@@ -1,0 +1,77 @@
+# Winer
+
+A private, phone-friendly wine app. Snap a label, a bottle or a wine list and get a card with a predicted score for *your* taste, community and critic ratings, food pairing, a drinking window, and what to try next. Keep a log of what you rated, a cellar, and a wishlist, see your taste broken down by country, region and style, and earn achievements.
+
+It is a single Cloudflare Worker: one `worker.js` file, a D1 database for your log, an R2 bucket for photos and backups, and Workers AI (Cloudflare's own AI, with a free daily allowance) for reading labels and writing the cards. It is locked to one person with Cloudflare Access.
+
+## What's in here
+
+| File | What it is |
+|---|---|
+| `worker.js` | The whole app |
+| `schema.sql` | Creates the database tables |
+| `wrangler.toml.example` | Settings template for deploying with Wrangler |
+| `SETUP.md` | Step-by-step setup, for you or an AI assistant |
+| `setup.mjs` | Setup helper: creates everything, checks keys, shows status |
+| `AGENTS.md`, `CLAUDE.md` | Point AI assistants to SETUP.md |
+| `.gitignore` | Keeps your filled-in `wrangler.toml` and profile out of git |
+| `profile.example.json` | Example taste profile |
+
+## Set it up
+
+The easy way: open this folder in an AI coding assistant (Claude Code, Cursor, Copilot and similar) and say **"set this app up for me"**. It follows [SETUP.md](SETUP.md), runs the commands, and tells you where to click. Plan on about 20 minutes.
+
+Doing it yourself: you need a free Cloudflare account and Node.js 18+. Follow the steps in [SETUP.md](SETUP.md). The `setup.mjs` helper creates the database and bucket, fills in `wrangler.toml`, checks each API key before saving it, and `node setup.mjs status` shows what's left.
+
+Open the app's address on your phone and use "Add to Home Screen" to install it like an app.
+
+## Settings
+
+| Name | What it does |
+|---|---|
+| `ACCESS_TEAM` | Your Cloudflare Access team domain, e.g. `yourteam.cloudflareaccess.com` |
+| `ACCESS_AUD` | The "Application Audience (AUD) tag" of the Access app you put in front of this worker |
+| `ALLOWED_EMAIL` | The email address allowed in (yours); comma separated for more than one person |
+| `PROFILE` | Your taste profile as one line of JSON, see `profile.example.json` |
+| `IMG_HOSTS` | Optional extra image hosts the app may show, comma separated |
+| `CHAT_COPY` | Optional. 1 to keep a JSON copy of your list in storage each night (for outside tools) |
+| `VIVINO` | 1 to fill in community ratings and tasting notes from Vivino (leave off to skip) |
+| `VIVINO_UA` | Optional browser user-agent string used for those Vivino lookups |
+| `VINTAGE_CHART` | Optional vintage scores, see "Vintage chart" below |
+| `ANTHROPIC_API_KEY` (secret) | Optional. Turns on "Go deeper": Claude researches the bottle on the web |
+| `APIFY_TOKEN` (secret) | Optional. Turns on critic score lookups (see "Apify" below) |
+| `DEV_OPEN` | For local testing only. 1 skips the login lock, but only on `localhost`. Leave it unset when deployed |
+
+## Taste profile
+
+`PROFILE` tells the app what you like so cards and predictions fit you. All fields are optional:
+
+- `name`: what the app calls you
+- `average`: your usual rating (1 to 5)
+- `loved`: the rating that means you loved it (default 3.8)
+- `taste` / `avoid`: a sentence or two in plain words
+- `avoid_words`: words the card writer should never use, separated by `|`
+- `display_only`: styles to show but never recommend
+- `region_avg`: your average rating by region, e.g. `{"Burgundy": 4.0}`
+
+## Vintage chart (optional)
+
+`VINTAGE_CHART` is JSON: region keys, each an array of scores (0 to 100) where index 0 is the year 2000, index 1 is 2001, and so on. Use `null` for years you don't have. A score of 95+ nudges a prediction up by 0.1; 88 or lower nudges it down by 0.1.
+
+```json
+{"bdx_left":[95,91,88,93,90,97,89,90,88,96,98], "oregon":[null,null,90,91]}
+```
+
+Region keys: `bdx_left`, `bdx_right`, `burg_red`, `champagne`, `rhone_n`, `rhone_s`, `loire_sb`, `loire_chenin`, `loire_cf`, `germany`, `piedmont`, `brunello`, `chianti`, `bolgheri`, `rioja`, `ribera`, `priorat`, `ca_cab`, `ca_merlot`, `ca_pinot`, `ca_chard`, `ca_zin`, `ca_rhone`, `oregon`, `washington`, `barossa`, `nz_pinot`, `argentina`, `chile`.
+
+## Apify
+
+Critic scores come from the Wine-Searcher scraper on Apify (`s-r/wine-searcher-scraper`). It works on Apify's free plan and costs about half a cent per lookup, charged to your Apify account. Each bottle is looked up once and then remembered. Everything else works without Apify.
+
+## Your data
+
+Everything lives in your own Cloudflare account. Every Sunday the nightly job saves a full backup of the database into the bucket under `backups/`, keeping the newest 12.
+
+## License
+
+MIT, see `LICENSE`.
