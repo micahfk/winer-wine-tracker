@@ -28,7 +28,7 @@ It is a single Cloudflare Worker: one `worker.js` file, a D1 database for your l
 | `SETUP.md` | Step-by-step setup, for you or an AI assistant |
 | `setup.mjs` | Setup helper: creates everything, checks keys, shows status |
 | `AGENTS.md`, `CLAUDE.md` | Point AI assistants to SETUP.md |
-| `docs/` | Screenshots |
+| `docs/` | Screenshots and the social preview image |
 | `.gitignore` | Keeps your filled-in `wrangler.toml` and profile out of git |
 | `profile.example.json` | Example taste profile |
 
@@ -86,6 +86,10 @@ Critic scores come from the Wine-Searcher scraper on Apify (`s-r/wine-searcher-s
 ## Your data
 
 Everything lives in your own Cloudflare account. Every Sunday the nightly job saves a full backup of the database into the bucket under `backups/`, keeping the newest 12.
+
+## At a glance
+
+![Winer on a phone: bottle card, ratings, wine list and taste breakdown](docs/phone-strip.png)
 
 ## License
 
