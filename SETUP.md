@@ -16,6 +16,7 @@ At any point, `node setup.mjs status` shows what's done and what's left.
 
 ## Steps
 
+0. **Get the code.** On this repo's GitHub page click **Code → Download ZIP** and unzip it, or run `git clone https://github.com/micahfk/winer-wine-tracker`. Then open that folder in a terminal (or in your AI assistant).
 1. **Sign in to Cloudflare.** Run `npx wrangler login`. A browser opens; sign in, or create a free account, and click Allow.
 2. **Create the database and photo bucket.** Run `node setup.mjs create`. If it says R2 needs turning on, open **R2 Object Storage** in the Cloudflare dashboard, enable it, and run the step again.
 3. **Say who's allowed in.** Run `node setup.mjs config --email you@example.com` with your own email. Use commas for more than one person.
